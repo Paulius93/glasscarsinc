@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Glass Cars — Automotive Repair Since 1970 · Dallas, TX</title>
+<meta name="description" content="Glass Cars — bodywork, light mechanics, and paint for the Dallas metroplex since 1970. Free estimates, family owned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --charcoal:#15171A;
+  --charcoal-soft:#22262B;
+  --charcoal-line: rgba(247,246,243,0.14);
+  --paper:#F7F6F3;
+  --paper-dim:#ECE7DE;
+  --paper-line: rgba(21,23,26,0.12);
+  --red:#B7272B;
+  --red-light:#D8433C;
+  --amber:#D9973A;
+  --steel:#5C6169;
+  --shadow-lg: 0 30px 70px -25px rgba(15,17,20,0.45);
+  --shadow-md: 0 16px 40px -18px rgba(15,17,20,0.35);
+  --ff-display:'Bebas Neue', sans-serif;
+  --ff-head:'Oswald', sans-serif;
+  --ff-body:'Inter', sans-serif;
+  --ff-mono:'IBM Plex Mono', monospace;
+  --ease: cubic-bezier(.16,.8,.24,1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  background:var(--paper);
+  color:var(--charcoal);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit;}
+section[id]{scroll-margin-top:88px;}
+::selection{background:var(--amber);color:var(--charcoal);}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+.eyebrow{
+  font-family:var(--ff-mono);
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--red);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block;}
+.eyebrow--light{color:var(--amber);}
+
+h1,h2,h3{font-family:var(--ff-head);font-weight:600;letter-spacing:0.01em;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-head);font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;
+  padding:16px 28px;border:1px solid transparent;
+  transition:transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:15px;height:15px;transition:transform .35s var(--ease);}
+.btn:hover svg{transform:translateX(4px);}
+.btn:hover{transform:translateY(-2px);}
+.btn--primary{background:var(--red);color:var(--paper);}
+.btn--primary:hover{background:var(--red-light);}
+.btn--ghost{border-color:rgba(247,246,243,0.4);color:var(--paper);}
+.btn--ghost:hover{border-color:var(--paper);}
+.btn--ghost-dark{border-color:var(--paper-line);color:var(--charcoal);}
+.btn--ghost-dark:hover{border-color:var(--charcoal);}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(21,23,26,0.72);
+  backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--charcoal-line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1240px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-stripe{width:5px;height:30px;background:var(--red);flex-shrink:0;}
+.brand-word{font-family:var(--ff-display);font-size:1.5rem;letter-spacing:0.04em;color:var(--paper);line-height:1;}
+.brand-word span{display:block;font-family:var(--ff-mono);font-size:0.56rem;letter-spacing:0.14em;color:var(--amber);text-transform:uppercase;margin-top:3px;}
+
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{font-family:var(--ff-head);font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:rgba(247,246,243,0.82);position:relative;padding:4px 0;}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--red);transition:right .35s var(--ease);}
+.nav-links a:hover::after{right:0;}
+.nav-cta{display:flex;align-items:center;gap:18px;}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;padding:6px;}
+.hamburger span{display:block;width:100%;height:2px;background:var(--paper);}
+.mobile-panel{position:fixed;inset:0;background:var(--charcoal);color:var(--paper);z-index:99;display:flex;flex-direction:column;justify-content:center;padding:40px;transform:translateY(-100%);transition:transform .5s var(--ease);}
+.mobile-panel.open{transform:translateY(0);}
+.mobile-panel ul{display:flex;flex-direction:column;gap:24px;}
+.mobile-panel a{font-family:var(--ff-display);font-size:2.1rem;letter-spacing:0.03em;}
+.mobile-panel .mp-foot{margin-top:50px;font-family:var(--ff-mono);font-size:0.75rem;color:var(--amber);letter-spacing:.06em;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:var(--paper);overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(15,17,20,0.55) 0%, rgba(15,17,20,0.72) 55%, rgba(15,17,20,0.94) 100%);
+}
+.hero-inner{position:relative;z-index:1;width:100%;padding:200px 0 72px;}
+.hero-grid{display:grid;grid-template-columns:1.25fr 0.8fr;gap:60px;align-items:end;}
+.hero h1{font-size:clamp(3.4rem,7vw + 1rem,7.5rem);line-height:0.92;letter-spacing:0.01em;margin:18px 0 8px;}
+.hero .sub{font-family:var(--ff-head);font-size:clamp(1rem,1vw + .6rem,1.3rem);letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);margin-bottom:22px;}
+.hero p.lede{font-size:1.05rem;color:rgba(247,246,243,0.78);max-width:46ch;margin-bottom:34px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+
+/* plate badge */
+.plate{background:rgba(21,23,26,0.72);border:1px solid var(--charcoal-line);backdrop-filter:blur(6px);padding:0;box-shadow:var(--shadow-lg);}
+.plate-top{background:var(--red);padding:10px 24px;font-family:var(--ff-mono);font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--paper);}
+.plate-body{padding:26px 24px;}
+.plate-badge-img{width:100%;border:1px solid var(--charcoal-line);margin-bottom:20px;filter:grayscale(0.15) contrast(1.05);}
+.plate-rows{display:flex;flex-direction:column;gap:13px;}
+.plate-row{display:flex;justify-content:space-between;gap:14px;font-size:0.86rem;border-top:1px solid var(--charcoal-line);padding-top:13px;}
+.plate-row:first-child{border-top:none;padding-top:0;}
+.plate-row .k{font-family:var(--ff-mono);font-size:0.64rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--amber);}
+.plate-row .v{font-family:var(--ff-head);font-size:0.95rem;text-align:right;color:var(--paper);}
+
+.stat-strip{margin-top:70px;border-top:1px solid rgba(247,246,243,0.18);display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:26px 28px 0;border-left:1px solid rgba(247,246,243,0.18);}
+.stat:first-child{border-left:none;}
+.stat .num{font-family:var(--ff-display);font-size:clamp(1.7rem,1.4vw + 1rem,2.3rem);letter-spacing:0.02em;color:var(--paper);}
+.stat .lbl{font-family:var(--ff-mono);font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(247,246,243,0.55);margin-top:8px;}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+.section{padding:120px 0;}
+.section--dim{background:var(--paper-dim);}
+.section--dark{background:var(--charcoal);color:var(--paper);}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap;}
+.section-head h2{font-size:clamp(2.2rem,2vw + 1.4rem,3.4rem);max-width:16ch;line-height:1.02;}
+.section-head .desc{max-width:36ch;color:var(--steel);font-size:0.98rem;}
+.section--dark .section-head .desc{color:rgba(247,246,243,0.6);}
+
+/* ============================================================
+   SERVICES (bay cards)
+   ============================================================ */
+.bay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.bay-card{background:var(--paper);border:1px solid var(--paper-line);padding:36px 30px;transition:transform .4s var(--ease), box-shadow .4s var(--ease);position:relative;overflow:hidden;}
+.bay-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.bay-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);}
+.bay-card:hover::before{transform:scaleX(1);}
+.bay-tag{font-family:var(--ff-mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:22px;}
+.bay-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--paper-line);color:var(--charcoal);margin-bottom:20px;}
+.bay-icon svg{width:24px;height:24px;}
+.bay-card h3{font-size:1.5rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.02em;}
+.bay-card p{color:var(--steel);font-size:0.95rem;}
+
+/* ============================================================
+   OUR WORK (masonry)
+   ============================================================ */
+.work-masonry{column-count:3;column-gap:20px;}
+.work-item{break-inside:avoid;margin-bottom:20px;overflow:hidden;position:relative;}
+.work-item img{width:100%;display:block;transition:transform .6s var(--ease);}
+.work-item:hover img{transform:scale(1.06);}
+.work-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 60%, rgba(15,17,20,0.55) 100%);opacity:0;transition:opacity .4s var(--ease);}
+.work-item:hover::after{opacity:1;}
+
+/* ============================================================
+   BEFORE / AFTER
+   ============================================================ */
+.ba-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.ba-item{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--charcoal-line);position:relative;}
+.ba-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease), filter .6s var(--ease);filter:grayscale(0.25);}
+.ba-item:hover img{transform:scale(1.07);filter:grayscale(0);}
+.ba-item .tag{position:absolute;top:10px;left:10px;background:rgba(21,23,26,0.75);color:var(--amber);font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:5px 9px;}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:64px;align-items:center;}
+.about-figure{position:relative;}
+.about-figure img{width:100%;border:1px solid var(--paper-line);}
+.about-figure::before{content:"";position:absolute;top:-16px;left:-16px;width:70px;height:70px;border-top:4px solid var(--red);border-left:4px solid var(--red);}
+.about-figure::after{content:"";position:absolute;bottom:-16px;right:-16px;width:70px;height:70px;border-bottom:4px solid var(--red);border-right:4px solid var(--red);}
+.about-copy p{color:var(--steel);font-size:1.03rem;max-width:54ch;}
+.about-copy p+p{margin-top:16px;}
+.about-facts{display:flex;gap:34px;margin-top:32px;flex-wrap:wrap;}
+.about-fact .num{font-family:var(--ff-display);font-size:1.8rem;color:var(--red);letter-spacing:.02em;}
+.about-fact .lbl{font-family:var(--ff-mono);font-size:0.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-top:4px;}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;}
+.contact-info h2{font-size:clamp(2.1rem,1.8vw + 1.3rem,3rem);margin-bottom:16px;line-height:1.02;}
+.contact-info>p{color:rgba(247,246,243,0.62);max-width:42ch;margin-bottom:32px;}
+.contact-line{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--charcoal-line);}
+.contact-line:last-child{border-bottom:1px solid var(--charcoal-line);}
+.contact-line svg{width:18px;height:18px;color:var(--amber);flex-shrink:0;margin-top:2px;}
+.contact-line .l1{font-family:var(--ff-mono);font-size:0.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;}
+.contact-line .l2{font-family:var(--ff-head);font-size:1rem;letter-spacing:0.01em;}
+.hours-table{margin-top:26px;}
+.hours-row{display:flex;justify-content:space-between;font-size:0.9rem;padding:8px 0;border-top:1px solid var(--charcoal-line);color:rgba(247,246,243,0.8);}
+.hours-row .d{font-family:var(--ff-mono);letter-spacing:.04em;color:rgba(247,246,243,0.5);}
+.social-row{display:flex;gap:12px;margin-top:30px;}
+.social-btn{width:40px;height:40px;border:1px solid var(--charcoal-line);display:flex;align-items:center;justify-content:center;transition:border-color .3s var(--ease), background .3s var(--ease);}
+.social-btn:hover{background:var(--red);border-color:var(--red);}
+.social-btn svg{width:18px;height:18px;color:var(--paper);}
+
+.form-card{background:var(--paper);color:var(--charcoal);padding:42px;box-shadow:var(--shadow-lg);}
+.form-card h3{font-size:1.4rem;margin-bottom:6px;text-transform:uppercase;}
+.form-card .sub{color:var(--steel);font-size:0.9rem;margin-bottom:28px;}
+.field{margin-bottom:20px;}
+.field label{display:block;font-family:var(--ff-mono);font-size:0.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;}
+.field input,.field textarea{width:100%;border:none;border-bottom:1px solid var(--paper-line);background:transparent;padding:10px 2px;font-family:var(--ff-body);font-size:1rem;color:var(--charcoal);transition:border-color .3s var(--ease);}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--red);}
+.field textarea{resize:vertical;min-height:90px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-submit{width:100%;justify-content:center;margin-top:6px;}
+.thankyou{display:none;text-align:center;padding:30px 0;}
+.thankyou.show{display:block;}
+.thankyou .tick{width:44px;height:44px;border:1px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--red);}
+.thankyou h4{font-size:1.2rem;margin-bottom:8px;text-transform:uppercase;font-family:var(--ff-head);}
+.thankyou p{color:var(--steel);font-size:0.92rem;}
+.map-wrap{margin-top:40px;border:1px solid var(--charcoal-line);filter:grayscale(0.4) contrast(1.05);}
+.map-wrap iframe{width:100%;height:260px;border:0;display:block;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:#0F1114;color:var(--paper);padding:70px 0 26px;}
+.footer-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid var(--charcoal-line);}
+.footer-brand p{color:rgba(247,246,243,0.5);margin-top:16px;max-width:34ch;font-size:0.9rem;}
+.footer-col h5{font-family:var(--ff-mono);font-size:0.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;}
+.footer-col ul{display:flex;flex-direction:column;gap:10px;}
+.footer-col a,.footer-col span{font-size:0.9rem;color:rgba(247,246,243,0.68);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;flex-wrap:wrap;gap:14px;}
+.footer-bottom p{font-family:var(--ff-mono);font-size:0.68rem;color:rgba(247,246,243,0.38);}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .wrap{padding:0 24px;}
+  .nav{padding:14px 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-grid{grid-template-columns:1fr;gap:40px;}
+  .plate{max-width:420px;}
+  .bay-grid{grid-template-columns:1fr;}
+  .work-masonry{column-count:2;}
+  .ba-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .contact-grid{grid-template-columns:1fr;gap:44px;}
+  .footer-top{grid-template-columns:1fr 1fr;row-gap:36px;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  .section{padding:80px 0;}
+  .hero-inner{padding:150px 0 56px;}
+  .hero-ctas{flex-direction:column;align-items:stretch;}
+  .hero-ctas .btn{justify-content:center;}
+  .stat-strip{grid-template-columns:repeat(2,1fr);margin-top:50px;}
+  .stat{border-left:none;border-top:1px solid rgba(247,246,243,0.18);padding:20px 4px 0;}
+  .work-masonry{column-count:1;}
+  .ba-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .form-row{grid-template-columns:1fr;}
+  .form-card{padding:28px 22px;}
+  .footer-top{grid-template-columns:1fr;gap:32px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-stripe"></span>
+      <span class="brand-word">GLASS CARS<span>Automotive Repair · Est. 1970</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#before-after">Before &amp; After</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn--primary" style="padding:12px 20px;">
+        Free Estimate
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#before-after">Before &amp; After</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="mp-foot">2621 Oak Lawn Ave · Dallas, TX 75219</div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<main id="top">
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://static.wixstatic.com/media/bed6ac_14312852464f41d79d99c3d00ae6bf15.jpg/v1/fill/w_1920,h_1440,al_c,q_85,enc_avif,quality_auto/bed6ac_14312852464f41d79d99c3d00ae6bf15.jpg" alt="Glass Cars auto body shop">
+  </div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow eyebrow--light">Dallas, Texas · Oak Lawn</div>
+          <div class="sub">Automotive Repair Since 1970</div>
+          <h1>GLASS<br>CARS</h1>
+          <p class="lede">Family-run for more than five decades, Glass Cars keeps Oak Lawn — and the rest of the Dallas metroplex — on the road with honest bodywork, mechanical repair, and paint. Free estimates, straight answers.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn--primary">
+              Get a free estimate
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#work" class="btn btn--ghost">See our work</a>
+          </div>
+        </div>
+
+        <div class="plate reveal">
+          <div class="plate-top">Shop Plate</div>
+          <div class="plate-body">
+            <img class="plate-badge-img" src="https://static.wixstatic.com/media/bed6ac_5f2e2af2d182402a9aa8fa6f60602d2a.jpg/v1/fill/w_560,h_312,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_5f2e2af2d182402a9aa8fa6f60602d2a.jpg" alt="Glass Cars shop">
+            <div class="plate-rows">
+              <div class="plate-row"><span class="k">Established</span><span class="v">1970</span></div>
+              <div class="plate-row"><span class="k">Location</span><span class="v">Dallas, TX</span></div>
+              <div class="plate-row"><span class="k">Ownership</span><span class="v">Family Owned</span></div>
+              <div class="plate-row"><span class="k">Estimates</span><span class="v">Always Free</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">1970</div><div class="lbl">Shop founded</div></div>
+        <div class="stat"><div class="num">55+ yrs</div><div class="lbl">Serving Dallas</div></div>
+        <div class="stat"><div class="num">3 bays</div><div class="lbl">Body · mech · paint</div></div>
+        <div class="stat"><div class="num">Free</div><div class="lbl">Estimates, always</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Three bays. One shop that treats your car like its own.</h2>
+      <p class="desc">From a single dented panel to a full restoration — the same crew handles it start to finish.</p>
+    </div>
+    <div class="bay-grid">
+      <div class="bay-card reveal">
+        <div class="bay-tag">Bay 01 — Bodywork</div>
+        <div class="bay-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        </div>
+        <h3>Bodywork</h3>
+        <p>General repairs to complete restorations — dents, panels, frames, and everything in between.</p>
+      </div>
+      <div class="bay-card reveal">
+        <div class="bay-tag">Bay 02 — Light Mechanics</div>
+        <div class="bay-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2 2.8-2.8z"/></svg>
+        </div>
+        <h3>Light Mechanics</h3>
+        <p>Oil changes, brakes, and tune-ups — the routine maintenance that heads off the bigger repairs.</p>
+      </div>
+      <div class="bay-card reveal">
+        <div class="bay-tag">Bay 03 — Paint</div>
+        <div class="bay-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3"/><rect x="7" y="8" width="8" height="13" rx="1"/><path d="M17 11h2M17 8h3M17 14h2"/></svg>
+        </div>
+        <h3>Paint</h3>
+        <p>Full car painting and touch-ups, matched and blended so the repair disappears.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OUR WORK
+     ============================================================ -->
+<section class="section section--dim" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Our work</h2>
+      <p class="desc">Making sure every car that comes through the door gets treated with the same care as our own.</p>
+    </div>
+    <div class="work-masonry reveal">
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_b1da6a6d5aa94fbfa87487f29a7a193d~mv2.jpg/v1/fill/w_750,h_750,q_90,enc_avif,quality_auto/bed6ac_b1da6a6d5aa94fbfa87487f29a7a193d~mv2.jpg" alt="Glass Cars bodywork"></div>
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_d379ff101c00480e8a3007144f1714e0~mv2.jpg/v1/fill/w_561,h_750,q_90,enc_avif,quality_auto/bed6ac_d379ff101c00480e8a3007144f1714e0~mv2.jpg" alt="Glass Cars vehicle repair"></div>
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_1488ad76916e4ad7abf78f99c12a1b17~mv2.jpg/v1/fill/w_1136,h_852,q_90,enc_avif,quality_auto/bed6ac_1488ad76916e4ad7abf78f99c12a1b17~mv2.jpg" alt="Glass Cars shop work"></div>
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_58396ca8e3ad45d7bfccc4e938e3ef28~mv2.jpg/v1/fill/w_650,h_650,q_90,enc_avif,quality_auto/bed6ac_58396ca8e3ad45d7bfccc4e938e3ef28~mv2.jpg" alt="Glass Cars vehicle detail"></div>
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_a8b2c06eebd9499daf36117092fd1de9~mv2.jpg/v1/fill/w_650,h_650,q_90,enc_avif,quality_auto/bed6ac_a8b2c06eebd9499daf36117092fd1de9~mv2.jpg" alt="Glass Cars vehicle detail"></div>
+      <div class="work-item"><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_99bdc6b9c7b0411cb8bf1f980e7b4d42~mv2.jpg/v1/fill/w_1136,h_852,q_90,enc_avif,quality_auto/bed6ac_99bdc6b9c7b0411cb8bf1f980e7b4d42~mv2.jpg" alt="Glass Cars completed work"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BEFORE & AFTER
+     ============================================================ -->
+<section class="section section--dark" id="before-after">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow eyebrow--light" style="margin-bottom:16px;">On The Lift</div>
+        <h2>Before &amp; after</h2>
+      </div>
+      <p class="desc">A look at a few of the cars that came through the shop — and what they looked like leaving it.</p>
+    </div>
+    <div class="ba-grid reveal">
+      <div class="ba-item"><span class="tag">On the lift</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_d30d5b5c38cd4e5499fb43b2c1a8118d~mv2.jpg/v1/fill/w_800,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_d30d5b5c38cd4e5499fb43b2c1a8118d~mv2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">On the lift</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_b0780901e20e4246b3b170f22d54cb49~mv2.jpg/v1/fill/w_800,h_598,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_b0780901e20e4246b3b170f22d54cb49~mv2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">On the lift</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_0f71229372434ee19edeac6f4644f0ec~mv2.jpg/v1/fill/w_800,h_599,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_0f71229372434ee19edeac6f4644f0ec~mv2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">On the lift</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_f5941162535c485da298dbb4dbc67be9~mv2.jpg/v1/fill/w_800,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_f5941162535c485da298dbb4dbc67be9~mv2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">Finished</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_70a0a797e7224d579736e17bd26b33d2~mv2_d_2576_1932_s_2.jpg/v1/fill/w_900,h_675,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_70a0a797e7224d579736e17bd26b33d2~mv2_d_2576_1932_s_2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">Finished</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_a5bbb6bd82ce47dfad2e4a8d77f06cdf~mv2.jpg/v1/crop/x_0,y_131,w_512,h_381/fill/w_800,h_595,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_a5bbb6bd82ce47dfad2e4a8d77f06cdf~mv2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">Finished</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_d5d1a3c8327441e48fb52f2f84d44c54~mv2_d_4032_3024_s_4_2.jpg/v1/fill/w_1000,h_750,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_d5d1a3c8327441e48fb52f2f84d44c54~mv2_d_4032_3024_s_4_2.jpg" alt="Before and after restoration"></div>
+      <div class="ba-item"><span class="tag">Finished</span><img loading="lazy" src="https://static.wixstatic.com/media/bed6ac_7a5b5046b218476b8f01badaee8c3aae~mv2_d_4032_3024_s_4_2.jpg/v1/fill/w_1000,h_749,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_7a5b5046b218476b8f01badaee8c3aae~mv2_d_4032_3024_s_4_2.jpg" alt="Before and after restoration"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-figure reveal">
+        <img src="https://static.wixstatic.com/media/bed6ac_412d688fc963446895b3631f2707fa85~mv2_d_2600_1950_s_2.jpg/v1/fill/w_1300,h_975,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/bed6ac_412d688fc963446895b3631f2707fa85~mv2_d_2600_1950_s_2.jpg" alt="Glass Cars shop">
+      </div>
+      <div class="about-copy reveal">
+        <div class="eyebrow">About Us</div>
+        <h2 style="margin-top:16px;font-size:clamp(2rem,1.8vw+1.3rem,2.8rem);line-height:1.05;">Fixing Dallas's cars since 1970.</h2>
+        <p style="margin-top:20px;">Glass Cars has been serving Oak Lawn and the rest of the Dallas metroplex for more than five decades. Whether it's a small dent or a full restoration, the goal is the same — make the process easy, treat people right, and do the work well.</p>
+        <p>Estimates are always free, and prices are fair. It's the kind of shop where the person who quotes the job is the person who signs off on it.</p>
+        <div class="about-facts">
+          <div class="about-fact"><div class="num">1970</div><div class="lbl">Est.</div></div>
+          <div class="about-fact"><div class="num">Family</div><div class="lbl">Owned &amp; Operated</div></div>
+          <div class="about-fact"><div class="num">Free</div><div class="lbl">Estimates</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section section--dark" id="contact">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">Find Us</div>
+    <div class="contact-grid" style="margin-top:26px;">
+      <div class="contact-info reveal">
+        <h2>Bring it in — the estimate's free.</h2>
+        <p>Stop by, call, or send a message. We'll tell you honestly what it needs.</p>
+
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          <div><div class="l1">Shop</div><div class="l2">2621 Oak Lawn Ave, Dallas, TX 75219</div></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+          <div><div class="l1">Email</div><div class="l2">glasscarsinc@gmail.com</div></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10.3a16 16 0 0 0 6 6l1.5-1.4a2 2 0 0 1 2.1-.4c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg>
+          <div><div class="l1">Phone</div><div class="l2">214-522-5886</div></div>
+        </div>
+
+        <div class="hours-table">
+          <div class="hours-row"><span class="d">Mon – Fri</span><span>8:00 AM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="d">Saturday</span><span>8:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="d">Sunday</span><span>Closed</span></div>
+        </div>
+
+        <div class="social-row">
+          <a class="social-btn" href="https://www.facebook.com/Glass-Cars-229193883913534/" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.25-1.5 1.55-1.5H16.7V3.7C16.4 3.65 15.4 3.6 14.25 3.6c-2.4 0-4.05 1.47-4.05 4.15v2.15H7.5v3.1h2.7v8h3.3z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.yelp.com/biz/glass-cars-dallas" aria-label="Yelp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 4a1 1 0 0 0-1 1.2l1.4 6.6a1 1 0 0 0 1.5.6l3.6-2.4a1 1 0 0 0-.1-1.7L10 4.2a1 1 0 0 0-.7-.2zM7.6 13.2a1 1 0 0 0-1.3-.5l-3.3 1.5a1 1 0 0 0 0 1.8l3.3 1.5a1 1 0 0 0 1.3-1.2l-.4-1.6.4-1.5zM10 14.6a1 1 0 0 0-1.5.4l-2 3.6a1 1 0 0 0 .9 1.5l3.9-.2a1 1 0 0 0 .8-1.5l-2.1-3.8zM12.7 13.9a1 1 0 0 0-.3 1.7l3 3a1 1 0 0 0 1.6-.5l1-3.8a1 1 0 0 0-1.1-1.3l-4.2.9zM13.2 10.4a1 1 0 0 0 .8 1.6l4 .3a1 1 0 0 0 .9-1.5l-1.8-3.5a1 1 0 0 0-1.7-.1l-2.2 3.2z"/></svg>
+          </a>
+          <a class="social-btn" href="https://twitter.com/GlassCarsInc?lang=en" aria-label="Twitter" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 6.4c-.5.3-1.1.5-1.7.6a3 3 0 0 0 1.3-1.6 6 6 0 0 1-1.9.7 3 3 0 0 0-5.1 2.7A8.4 8.4 0 0 1 5.3 6a3 3 0 0 0 .9 4 3 3 0 0 1-1.3-.4 3 3 0 0 0 2.4 3 3 3 0 0 1-1.3 0 3 3 0 0 0 2.8 2.1A6 6 0 0 1 4 16a8.4 8.4 0 0 0 4.6 1.3c5.5 0 8.6-4.6 8.6-8.6v-.4a6 6 0 0 0 1.7-1.9z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="contactForm">
+          <h3>Send a message</h3>
+          <p class="sub">Tell us the year, make, and model, and what's going on — we'll follow up fast.</p>
+          <div class="form-row">
+            <div class="field"><label for="cf-name">Name *</label><input id="cf-name" type="text" required></div>
+            <div class="field"><label for="cf-phone">Phone *</label><input id="cf-phone" type="tel" required></div>
+          </div>
+          <div class="field"><label for="cf-email">Email *</label><input id="cf-email" type="email" required></div>
+          <div class="field"><label for="cf-msg">Message *</label><textarea id="cf-msg" placeholder="Year, make, model, and what's going on" required></textarea></div>
+          <button type="submit" class="btn btn--primary form-submit">
+            Send message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="thankyou" id="thankyou">
+          <div class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h4>Message received</h4>
+          <p>Thanks — someone from Glass Cars will call or email you back shortly.</p>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps?q=2621+Oak+Lawn+Ave,+Dallas,+TX+75219&output=embed" loading="lazy" title="Glass Cars location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand"><span class="brand-stripe"></span><span class="brand-word">GLASS CARS</span></div>
+        <p>Automotive repair since 1970 — bodywork, light mechanics, and paint for the Dallas metroplex. Family owned, free estimates.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#before-after">Before &amp; After</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><span>2621 Oak Lawn Ave</span></li>
+          <li><span>Dallas, Texas 75219</span></li>
+          <li><a href="mailto:glasscarsinc@gmail.com">glasscarsinc@gmail.com</a></li>
+          <li><a href="tel:214-522-5886">214-522-5886</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>GLASS CARS — ALL RIGHTS RESERVED</p>
+      <p>© <span id="year"></span> · Concept redesign</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobilePanel = document.getElementById('mobilePanel');
+hamburger.addEventListener('click', () => {
+  const open = mobilePanel.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+});
+mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobilePanel.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}));
+
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('in-view'));
+}
+
+const form = document.getElementById('contactForm');
+const thankyou = document.getElementById('thankyou');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  form.style.display = 'none';
+  thankyou.classList.add('show');
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
